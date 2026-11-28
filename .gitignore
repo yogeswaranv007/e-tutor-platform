@@ -5,6 +5,7 @@
 
 # Maven / Java
 backend/target/
+backend/var/avatars/
 *.class
 *.jar
 *.war

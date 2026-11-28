@@ -18,3 +18,6 @@
 - *Why store refresh tokens hashed in the DB instead of plaintext?* (Same reason as passwords: DB read compromise cannot be used to mint sessions; SHA-256 is fast and safe here because the raw token has 384 bits of `SecureRandom` entropy.)
 - *Why `noRollbackFor = UnauthorizedException.class` on `refresh()`?* (In Spring `@Transactional`, runtime exceptions roll back by default; if reuse is detected, rolling back would undo `revokeAllByFamilyId`!)
 - *Why `open-in-view: false`?* (Prevents lazy-loading queries during JSON serialization in controllers, avoiding hidden N+1 queries and holding DB connections during network I/O.)
+## Phase 6 classroom access
+
+Booking confirmation, ownership, the session window and the current account state are checked server-side before a JaaS credential is issued. The token binds the user and exact room and carries only participant display information. We verify RS256 signatures and authorization with generated credentials in PostgreSQL integration tests. Media transport requires a separate two-participant test against the configured JaaS application.

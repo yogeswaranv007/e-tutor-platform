@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -b",
+    "test": "tsc src/lib/checkoutDiagnostics.ts src/lib/classroom.ts --strict --skipLibCheck --target ES2022 --module CommonJS --outDir node_modules/.tmp/checkout-diagnostics && node --test tests/checkoutDiagnostics.test.mjs tests/classroom.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

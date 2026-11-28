@@ -37,7 +37,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
         </div>
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p id={id ? `${id}-error` : undefined} className="text-xs text-red-600">{error}</p>}
       </div>
     );
   }

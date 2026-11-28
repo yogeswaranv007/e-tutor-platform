@@ -14,6 +14,14 @@ const AuthModal = lazy(() =>
 );
 const LandingPage = lazy(() => import("@/pages/LandingPage"));
 const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
+const VideoSessionPage = lazy(() => import("@/pages/VideoSessionPage"));
+const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
+const BookingsPage = lazy(() => import("@/pages/BookingsPage"));
+const PaymentsPage = lazy(() => import("@/pages/PaymentsPage"));
+const CheckoutPage = lazy(() => import("@/pages/PaymentsPage").then(m => ({ default: m.CheckoutPage })));
+const TutorDiscoveryPage = lazy(() => import("@/pages/TutorDiscoveryPage"));
+const TutorDetailPage = lazy(() => import("@/pages/TutorDiscoveryPage").then(m => ({ default: m.TutorDetailPage })));
+const TutorAvailabilityPage = lazy(() => import("@/pages/TutorAvailabilityPage"));
 const PlaceholderPage = lazy(() => import("@/pages/PlaceholderPage"));
 
 const queryClient = new QueryClient({
@@ -62,6 +70,11 @@ function AppShell() {
       <main className="flex-1">
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
+            <Route path="/profile" element={
+              <ProtectedRoute allowedRoles={["STUDENT", "TUTOR"]}>
+                <ProfilePage />
+              </ProtectedRoute>
+            } />
             <Route path="/" element={<LandingPage />} />
             <Route
               path="/dashboard"
@@ -71,15 +84,14 @@ function AppShell() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/tutors"
-              element={
-                <PlaceholderPage
-                  title="Find Tutors"
-                  description="Tutor search, filters, and availability slots are coming in Phase 3."
-                />
-              }
-            />
+            <Route path="/tutors" element={<TutorDiscoveryPage />} />
+            <Route path="/tutor/dashboard" element={<ProtectedRoute allowedRoles={["TUTOR"]}><DashboardPage /></ProtectedRoute>} />
+            <Route path="/sessions/:bookingId/room" element={<ProtectedRoute allowedRoles={["STUDENT", "TUTOR"]}><VideoSessionPage /></ProtectedRoute>} />
+            <Route path="/tutors/:id" element={<TutorDetailPage onSignIn={() => openAuth("login")} />} />
+            <Route path="/bookings/:id?" element={<ProtectedRoute allowedRoles={["STUDENT", "TUTOR"]}><BookingsPage /></ProtectedRoute>} />
+            <Route path="/payments/:id?" element={<ProtectedRoute allowedRoles={["STUDENT", "TUTOR"]}><PaymentsPage /></ProtectedRoute>} />
+            <Route path="/checkout/:id" element={<ProtectedRoute allowedRoles={["STUDENT"]}><CheckoutPage /></ProtectedRoute>} />
+            <Route path="/availability" element={<ProtectedRoute allowedRoles={["TUTOR"]}><TutorAvailabilityPage /></ProtectedRoute>} />
             <Route
               path="/chats"
               element={

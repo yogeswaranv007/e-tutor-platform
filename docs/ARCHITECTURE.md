@@ -11,3 +11,7 @@
 
 ## Frontend (`frontend/`)
 - To be scaffolded in Phase 1 frontend (`React 19 + TypeScript + Vite + Tailwind CSS v4`). See [SCREENS.md](design/SCREENS.md) and [TOKENS.md](design/TOKENS.md).
+
+## Dashboards and live classrooms
+
+The React dashboards query participant-scoped booking projections and the tutor's existing completed-session collections. The classroom checks identity, booking ownership, confirmed payment and the lesson window before issuing a room-specific credential. The browser lazily mounts JaaS through its iframe API and disposes the conference on leave, navigation or lesson end. Tutor completion reuses the locked booking transition and feeds the same collection total in the dashboard and transaction ledger.

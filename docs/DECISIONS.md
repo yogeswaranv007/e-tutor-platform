@@ -11,3 +11,6 @@
 | **RFC 9457 `ProblemDetail`** | Standardized, machine-readable error responses natively supported by Spring Boot 4 (`spring.mvc.problemdetails.enabled=true`). |
 | **MapStruct + Java `record` DTOs** | Compile-time generated mappers with zero reflection overhead and immutable DTOs. |
 | **Testcontainers (`postgres:17-alpine`)** | Tests run against real PostgreSQL 17 (verifying Flyway SQL, `LOWER()` unique indexes, and constraints) instead of H2 dialect approximations. |
+## Phase 6 classroom and completion
+
+Use the booking UUID as the literal room key inside the JaaS application. Issue a token for up to five minutes, bounded by lesson end, with tutor-only moderation. Allow admission from the scheduled start. Let the booked tutor explicitly mark the lesson complete after it ends, since a local browser disconnect cannot establish attendance. Reuse the booking record and payment ledger, so this phase needs no schema change.
